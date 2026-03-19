@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>INNO-SCREW — Aktuelles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F529;</text></svg>"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F529;</text></svg>"/>
+
+<style>
+:root{
+  --nv:#0c1d30;--nv2:#132540;--nv3:#1a304e;
+  --gd:#b87d0a;--gd2:#d4920e;--gd3:#eea518;
+  --gb:rgba(184,125,10,.09);--gbr:rgba(184,125,10,.22);
+  --bl:#154e9e;--bl2:#1865c8;--bl3:#4a8fec;
+  --bg:#f7f8fa;--bg2:#edf1f7;--bg3:#e2e8f2;
+  --cd:#fff;--bd:#cfd8e8;
+  --tk:#0c1d30;--tk2:#233c58;--mu:#4e6680;--fa:#7a90a8;
+  --sh:0 1px 4px rgba(12,29,48,.06),0 4px 18px rgba(12,29,48,.08);
+  --sh2:0 4px 24px rgba(12,29,48,.13),0 14px 44px rgba(12,29,48,.10);
+  --r:10px;
+}
+[data-theme=dark]{
+  --bg:#07111e;--bg2:#0b1927;--bg3:#0f2134;
+  --cd:#0b1927;--bd:rgba(255,255,255,.08);
+  --tk:#d5e5f5;--tk2:#88aac5;--mu:#506880;--fa:#344e62;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tk);line-height:1.76;transition:background .3s,color .3s}
+
+/* NAV */
+nav{background:var(--nv);position:sticky;top:0;z-index:999;
+    box-shadow:0 1px 0 rgba(255,255,255,.05),0 2px 20px rgba(0,0,0,.35)}
+.nw{max-width:1160px;margin:auto;display:flex;align-items:center;
+    justify-content:space-between;padding:0 2rem;height:64px}
+.logo{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+.logo-b{width:36px;height:36px;border-radius:8px;background:var(--gd3);
+        display:flex;align-items:center;justify-content:center;
+        font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;
+        color:#0c1d30;flex-shrink:0}
+.logo-n{font-family:'Lora',serif;font-weight:700;font-size:1.1rem;color:#fff;letter-spacing:.02em}
+.nl{display:flex;align-items:center;list-style:none}
+.nl a{color:rgba(255,255,255,.55);text-decoration:none;padding:.42rem .92rem;
+      border-radius:6px;font-size:.86rem;font-weight:600;transition:all .15s}
+.nl a:hover{color:#fff;background:rgba(255,255,255,.09)}
+.nl a.active{color:var(--gd3);background:var(--gb);border:1px solid var(--gbr)}
+.nc{display:flex;align-items:center;gap:.5rem}
+.blng,.bthm{font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,.07);
+            border:1px solid rgba(255,255,255,.1);border-radius:6px;
+            color:rgba(255,255,255,.65);cursor:pointer;font-size:.72rem;
+            padding:.3rem .65rem;letter-spacing:.05em;transition:all .15s}
+.blng:hover,.bthm:hover{background:rgba(255,255,255,.14);color:#fff}
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.45rem}
+.ham span{display:block;width:20px;height:1.5px;background:rgba(255,255,255,.7);border-radius:2px;transition:.22s}
+
+/* HERO */
+.hero{background:var(--nv);color:#fff;padding:7.5rem 2rem 6rem;
+      position:relative;overflow:hidden;text-align:center}
+.hbg{position:absolute;inset:0;
+     background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+                      linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+     background-size:54px 54px;
+     mask-image:radial-gradient(ellipse 90% 100% at 50% 0,#000 15%,transparent 80%);
+     -webkit-mask-image:radial-gradient(ellipse 90% 100% at 50% 0,#000 15%,transparent 80%)}
+.hgl{position:absolute;inset:0;
+     background:radial-gradient(ellipse 58% 50% at 50% 28%,rgba(24,101,200,.15),transparent 68%);
+     pointer-events:none}
+.hi{position:relative;z-index:1;max-width:860px;margin:auto}
+.hk{display:inline-flex;align-items:center;gap:9px;
+    font-family:'JetBrains Mono',monospace;font-size:.66rem;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--gd3);
+    background:var(--gb);border:1px solid var(--gbr);border-radius:24px;
+    padding:.33rem 1.1rem;margin-bottom:2rem}
+.hk::before{content:'';width:6px;height:6px;background:var(--gd3);border-radius:50%;
+            animation:blink 2.5s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.18}}
+.hero h1{font-family:'Lora',serif;font-size:clamp(2.1rem,5.2vw,3.6rem);
+         font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:.65rem}
+.hero h1 em{font-style:italic;color:var(--gd3)}
+.hero h2{font-family:'Lora',serif;font-size:clamp(.95rem,2vw,1.18rem);
+         font-weight:500;font-style:italic;color:rgba(255,255,255,.55);
+         margin-bottom:1.6rem;line-height:1.5}
+.hlead{color:rgba(255,255,255,.62);font-size:1.04rem;max-width:720px;
+       margin:0 auto 2.8rem;font-weight:300;line-height:1.95}
+.hbtns{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap}
+.hst{display:flex;justify-content:center;gap:4rem;margin-top:4.5rem;
+     padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.stn{font-family:'Lora',serif;font-size:2.2rem;font-weight:700;color:#fff;line-height:1}
+.stn span{color:var(--gd3)}
+.stl{font-family:'JetBrains Mono',monospace;font-size:.63rem;
+     color:rgba(255,255,255,.32);letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:.72rem 1.85rem;
+     border-radius:8px;font-weight:700;font-size:.88rem;text-decoration:none;
+     transition:all .18s;cursor:pointer;border:none;font-family:'Inter',sans-serif}
+.btn:hover{transform:translateY(-2px)}
+.btn-g{background:var(--gd3);color:#0c1d30}
+.btn-g:hover{background:#ffbe2a;box-shadow:0 6px 24px rgba(184,125,10,.35)}
+.btn-w{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn-w:hover{background:rgba(255,255,255,.17)}
+.btn-b{background:var(--bl);color:#fff}
+.btn-b:hover{background:var(--bl2);box-shadow:var(--sh2)}
+.btn-sm{padding:.44rem 1.1rem;font-size:.81rem}
+
+/* STRIP */
+.strip{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.sg{max-width:1160px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);
+    border-left:1px solid var(--bd)}
+.si{background:var(--bg2);padding:2.1rem 1.75rem;border-right:1px solid var(--bd);transition:background .18s}
+.si:hover{background:var(--cd)}
+.sico{font-size:1.5rem;margin-bottom:.88rem;display:block}
+.stag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.62rem;
+      color:var(--gd2);background:var(--gb);border:1px solid var(--gbr);border-radius:4px;
+      padding:2px 8px;margin-bottom:.72rem;letter-spacing:.05em}
+.si h3{font-family:'Lora',serif;font-weight:600;font-size:.96rem;color:var(--tk);margin-bottom:.38rem}
+.si p{font-size:.855rem;color:var(--mu);line-height:1.65}
+
+/* SECTIONS */
+.sec{padding:5.5rem 2rem}.sec-a{background:var(--bg2)}
+.wrap{max-width:1100px;margin:auto}.wrsm{max-width:820px;margin:auto}
+.sh{text-align:center;margin-bottom:3.5rem}
+.skk{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.63rem;
+     color:var(--gd2);letter-spacing:.15em;text-transform:uppercase;
+     background:var(--gb);border:1px solid var(--gbr);border-radius:4px;
+     padding:.27rem .82rem;margin-bottom:.85rem}
+.sh h2{font-family:'Lora',serif;font-size:clamp(1.75rem,3.8vw,2.5rem);
+       font-weight:700;color:var(--tk);letter-spacing:-.018em;line-height:1.18}
+.sh h2 em{font-style:italic;color:var(--bl2)}
+.sr{width:40px;height:2.5px;background:linear-gradient(90deg,var(--gd3),var(--bl2));
+    border-radius:2px;margin:.85rem auto 1rem}
+.sh p{color:var(--mu);max-width:640px;margin:.5rem auto 0;font-size:.97rem}
+
+/* PROSE */
+.prose p{color:var(--mu);margin-bottom:1.05rem;font-size:.97rem;line-height:1.9}
+.prose strong{color:var(--tk);font-weight:700}
+.cq{padding:1.15rem 1.5rem;background:var(--gb);border-left:3.5px solid var(--gd3);
+    border-radius:0 8px 8px 0;margin:1.5rem 0}
+.cq p{margin:0!important;font-size:.93rem!important;color:var(--tk2)!important;font-style:italic}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);
+      padding:1.9rem 1.75rem;box-shadow:var(--sh);transition:all .2s;
+      position:relative;overflow:hidden}
+.card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+             background:linear-gradient(90deg,var(--gd3),var(--bl2));opacity:0;transition:opacity .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.card:hover::after{opacity:1}
+.cico{width:46px;height:46px;border-radius:10px;
+      background:linear-gradient(135deg,var(--bl),var(--bl2));
+      display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.1rem}
+.card h3{font-family:'Lora',serif;font-weight:600;font-size:.98rem;color:var(--tk);margin-bottom:.42rem}
+.card p{font-size:.875rem;color:var(--mu);line-height:1.68}
+
+/* GOAL LIST */
+.glist{display:flex;flex-direction:column;gap:1rem}
+.gi{display:flex;gap:1.2rem;align-items:flex-start;background:var(--cd);
+    border:1px solid var(--bd);border-radius:var(--r);padding:1.5rem;
+    box-shadow:var(--sh);transition:all .2s}
+.gi:hover{border-color:var(--gbr);box-shadow:var(--sh2)}
+.gn{font-family:'JetBrains Mono',monospace;font-size:.67rem;font-weight:500;
+    color:var(--gd2);background:var(--gb);border:1px solid var(--gbr);border-radius:5px;
+    padding:.32rem .7rem;white-space:nowrap;flex-shrink:0;margin-top:3px}
+.gi h4{font-family:'Lora',serif;font-weight:600;font-size:.96rem;color:var(--tk);margin-bottom:.3rem}
+.gi p{font-size:.875rem;color:var(--mu);line-height:1.72}
+
+/* TIMELINE */
+.tl{position:relative;max-width:720px;margin:2.5rem auto 0}
+.tl::before{content:'';position:absolute;left:21px;top:0;bottom:0;width:2px;
+            background:linear-gradient(to bottom,var(--gd3),var(--bl2),transparent)}
+.ti{display:flex;gap:1.9rem;align-items:flex-start;padding:1.3rem 0}
+.td{width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    background:var(--cd);border:1.5px solid var(--bd);border-radius:50%;
+    font-family:'JetBrains Mono',monospace;font-size:.63rem;font-weight:500;color:var(--gd2);
+    z-index:1;position:relative;box-shadow:var(--sh);transition:all .2s}
+.ti:hover .td{border-color:var(--gbr);background:var(--gb)}
+.tb h4{font-family:'Lora',serif;font-weight:600;font-size:.94rem;color:var(--tk);margin-bottom:.3rem}
+.tb p{font-size:.875rem;color:var(--mu);line-height:1.68}
+
+/* NEWS */
+.ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem}
+.ncard{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);padding:1.75rem;
+       text-decoration:none;color:inherit;display:flex;flex-direction:column;
+       box-shadow:var(--sh);transition:all .2s;position:relative;overflow:hidden}
+.ncard::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+              background:linear-gradient(90deg,var(--gd3),var(--bl2));opacity:0;transition:opacity .2s}
+.ncard:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.ncard:hover::after{opacity:1}
+.nm{font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--fa);margin-bottom:.72rem}
+.nm span{color:var(--gd2)}
+.ncard h3{font-family:'Lora',serif;font-weight:600;font-size:.97rem;
+          line-height:1.4;flex:1;margin-bottom:.55rem;color:var(--tk)}
+.ncard p{font-size:.855rem;color:var(--mu);line-height:1.65;flex:1}
+.nmore{font-size:.79rem;color:var(--gd2);margin-top:.95rem;font-weight:700}
+
+/* TEAM */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1.3rem}
+.tcard{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);
+       overflow:hidden;box-shadow:var(--sh);transition:all .2s}
+.tcard:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.tav{height:148px;background:linear-gradient(135deg,var(--nv),var(--bl2));
+     display:flex;align-items:center;justify-content:center;font-size:2.6rem}
+.ti2{padding:1.1rem 1rem 1.3rem}
+.ti2 h3{font-family:'Lora',serif;font-weight:600;font-size:.94rem;color:var(--tk);margin-bottom:.18rem}
+.trole{font-size:.76rem;color:var(--bl2);font-weight:700;margin-bottom:.45rem}
+.ti2 p{font-size:.82rem;color:var(--mu);line-height:1.62}
+.tlinks{display:flex;gap:.3rem;margin-top:.78rem;flex-wrap:wrap}
+.tlinks a{background:var(--bg2);color:var(--mu);padding:.2rem .52rem;border-radius:4px;
+          font-size:.74rem;text-decoration:none;border:1px solid var(--bd);transition:all .15s}
+.tlinks a:hover{background:var(--gd3);color:#0c1d30;border-color:var(--gd3)}
+
+/* PUBLICATIONS */
+.plist{display:flex;flex-direction:column;gap:1.15rem}
+.pi{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);padding:1.55rem;
+    box-shadow:var(--sh);display:grid;grid-template-columns:auto 1fr auto;
+    gap:1.2rem;align-items:start;transition:all .2s}
+.pi:hover{border-color:var(--bl3);box-shadow:var(--sh2)}
+.py{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:500;
+    color:var(--gd2);background:var(--gb);border:1px solid var(--gbr);border-radius:5px;
+    padding:.3rem .68rem;white-space:nowrap}
+.pm h4{font-family:'Lora',serif;font-weight:600;font-size:.97rem;color:var(--tk);
+       margin-bottom:.3rem;line-height:1.44}
+.pau{font-size:.84rem;color:var(--mu);margin-bottom:.25rem}
+.pve{font-size:.81rem;color:var(--bl2);font-style:italic}
+.ptags{margin-top:.5rem}
+.pact{display:flex;flex-direction:column;gap:.38rem;min-width:76px}
+.pbtn{font-family:'JetBrains Mono',monospace;font-size:.71rem;padding:.28rem .72rem;
+      border-radius:5px;text-decoration:none;white-space:nowrap;border:1px solid var(--bd);
+      color:var(--mu);transition:all .15s;cursor:pointer;background:transparent;
+      display:block;text-align:center}
+.pbtn:hover{background:var(--gd3);color:#0c1d30;border-color:var(--gd3)}
+@media(max-width:600px){.pi{grid-template-columns:1fr}.pact{flex-direction:row;flex-wrap:wrap}}
+
+/* DEMO */
+.dpanel{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);
+        padding:1.75rem;box-shadow:var(--sh2)}
+.dtb{display:flex;gap:.65rem;margin-bottom:1.1rem;align-items:center;flex-wrap:wrap}
+.dtb label{font-size:.83rem;color:var(--mu);font-weight:700;white-space:nowrap}
+.dtb select{font-family:'Inter',sans-serif;font-size:.84rem;padding:.44rem .88rem;
+            border-radius:7px;border:1px solid var(--bd);background:var(--bg2);
+            color:var(--tk);cursor:pointer;flex:1;min-width:200px}
+.dtb button{font-family:'Inter',sans-serif;font-size:.84rem;font-weight:700;
+            padding:.44rem 1.25rem;border-radius:7px;border:none;cursor:pointer;
+            transition:all .15s;white-space:nowrap}
+.brun{background:var(--bl);color:#fff}.brun:hover{background:var(--bl2)}
+.brst{background:var(--bg2);border:1.5px solid var(--bd)!important;color:var(--mu)}
+.brst:hover{background:var(--bg3)}
+.dres{margin-top:1.1rem;padding:.82rem 1.2rem;border-radius:8px;
+      font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:500;
+      border:1px solid;display:none}
+.dok{background:rgba(21,128,61,.07);border-color:rgba(21,128,61,.28);color:#166534}
+.derr{background:rgba(185,28,28,.07);border-color:rgba(185,28,28,.28);color:#991b1b}
+[data-theme=dark] .dok{color:#4ade80}[data-theme=dark] .derr{color:#fca5a5}
+.dkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.1rem}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:.9rem;text-align:center}
+[data-theme=dark] .kpi{background:var(--bg3)}
+.kval{font-family:'Lora',serif;font-size:1.6rem;font-weight:700;color:var(--tk);line-height:1}
+.klbl{font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--mu);margin-top:5px}
+
+/* CONTACT */
+.cgrid{display:grid;grid-template-columns:1fr 1.45fr;gap:1.8rem}
+.cbox{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);
+      padding:1.8rem;box-shadow:var(--sh)}
+.cbox h3{font-family:'Lora',serif;font-weight:600;font-size:1rem;
+         color:var(--bl2);margin-bottom:1.1rem;padding-bottom:.6rem;
+         border-bottom:1px solid var(--bd)}
+.crow{display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.85rem;
+      font-size:.88rem;color:var(--mu)}
+.crow .ci{font-size:1rem;flex-shrink:0;margin-top:1px}
+.crow a{color:var(--bl2);text-decoration:none;word-break:break-all}
+.crow a:hover{text-decoration:underline}
+.frow{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem}
+.frow label{font-size:.8rem;font-weight:700;color:var(--mu)}
+.frow input,.frow textarea,.frow select{
+  padding:.53rem .9rem;border-radius:7px;border:1.5px solid var(--bd);
+  background:var(--bg);color:var(--tk);font-size:.88rem;
+  font-family:'Inter',sans-serif;transition:border .15s;width:100%}
+.frow input:focus,.frow textarea:focus,.frow select:focus{outline:none;border-color:var(--bl2)}
+.frow textarea{resize:vertical;min-height:115px}
+.fsub{background:var(--gd3);color:#0c1d30;border:none;border-radius:8px;
+      padding:.76rem 2rem;font-weight:800;font-size:.93rem;cursor:pointer;
+      width:100%;font-family:'Inter',sans-serif;transition:all .2s;letter-spacing:.01em}
+.fsub:hover{background:#ffbe2a;transform:translateY(-1px);box-shadow:0 6px 20px rgba(184,125,10,.3)}
+.legal h3{font-family:'Lora',serif;font-weight:600;font-size:.95rem;color:var(--bl2);margin:1.8rem 0 .5rem}
+.legal p{font-size:.88rem;color:var(--mu);margin-bottom:.5rem;line-height:1.84}
+
+/* PAGE HDR */
+.phdr{background:var(--nv);color:#fff;padding:4.5rem 2rem 3.5rem;
+      text-align:center;position:relative;overflow:hidden}
+.phdr::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:54px 54px;
+  mask-image:radial-gradient(ellipse at center,#000 5%,transparent 68%);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 5%,transparent 68%)}
+.phdr h1{font-family:'Lora',serif;font-size:clamp(2rem,4.5vw,2.9rem);
+         font-weight:700;letter-spacing:-.018em;position:relative;z-index:1}
+.phdr p{opacity:.55;margin-top:.6rem;font-size:.96rem;position:relative;z-index:1}
+
+/* FUNDING */
+.fndbox{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);
+        padding:2.6rem 2.2rem;text-align:center;max-width:700px;margin:2rem auto 0;box-shadow:var(--sh)}
+.fndico{width:66px;height:66px;margin:0 auto 1.3rem;
+        background:linear-gradient(135deg,var(--nv),var(--bl));
+        border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.9rem}
+.fndbox p{color:var(--mu);font-size:.93rem;line-height:1.88;margin-bottom:.55rem}
+.fndbox strong{color:var(--tk);font-weight:700}
+
+/* FOOTER */
+footer{background:#060d18;border-top:1px solid rgba(255,255,255,.05);padding:2.6rem 2rem;text-align:center}
+.fin{max-width:900px;margin:auto}
+.fin strong{font-family:'Lora',serif;font-size:.98rem;color:rgba(255,255,255,.75)}
+.fin a{color:#3a5a78;text-decoration:none;transition:color .15s}
+.fin a:hover{color:var(--gd3)}
+.fcpy{margin-top:1.1rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:rgba(255,255,255,.2)}
+
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.67rem;
+     padding:.17rem .54rem;border-radius:4px;background:var(--bg2);border:1px solid var(--bd);
+     color:var(--mu);margin:.15rem .12rem}
+
+/* RESPONSIVE */
+@media(max-width:900px){.sg{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  .ham{display:flex}
+  .nl{display:none;position:absolute;top:64px;left:0;right:0;background:var(--nv);
+      flex-direction:column;padding:.9rem;gap:.22rem;
+      border-top:1px solid rgba(255,255,255,.07);box-shadow:0 12px 28px rgba(0,0,0,.5)}
+  .nl.open{display:flex}
+  .nl a{padding:.62rem .95rem;display:block}
+  .hero{padding:5rem 1.5rem 4rem}
+  .hst{gap:2rem}
+  .sec{padding:4rem 1.5rem}
+  .sg{grid-template-columns:1fr 1fr}
+  .cgrid{grid-template-columns:1fr}
+  .dkpis{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){.sg{grid-template-columns:1fr}.hst{gap:1.5rem}.dkpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+<div class="nw">
+  <a href="index.html" class="logo">
+    <div class="logo-b">IS</div>
+    <span class="logo-n">INNO-SCREW</span>
+  </a>
+  <ul class="nl" id="nl">
+    <li><a href="index.html"       data-de="Startseite"    data-en="Home">Startseite</a></li>
+    <li><a href="about.html"       data-de="Über uns"  data-en="About">Über uns</a></li>
+    <li><a href="demo.html"        data-de="Demo"           data-en="Demo">Demo</a></li>
+    <li><a href="publications.html" data-de="Publikationen" data-en="Publications">Publikationen</a></li>
+    <li><a href="news.html"        data-de="Aktuelles"      data-en="News">Aktuelles</a></li>
+    <li><a href="contact.html"     data-de="Kontakt"        data-en="Contact">Kontakt</a></li>
+  </ul>
+  <div class="nc">
+    <button class="blng" id="blng" title="Switch language">EN</button>
+    <button class="bthm" id="bthm" title="Toggle dark mode">&#127769;</button>
+    <button class="ham"  id="ham"  aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</div>
+</nav>
+<div class="phdr">
+  <h1 data-de="Aktuelles" data-en="News">Aktuelles</h1>
+  <p data-de="Neuigkeiten, Meilensteine und Veröffentlichungen aus dem INNO-SCREW-Projekt"
+     data-en="News, milestones and publications from the INNO-SCREW project">
+    Neuigkeiten, Meilensteine und Veröffentlichungen aus dem INNO-SCREW-Projekt</p>
+</div>
+
+<div class="sec"><div class="wrap" style="max-width:820px">
+
+  <div id="ein-jahr-inno-screw" style="background:var(--cd);border:1px solid var(--bd);
+    border-radius:10px;padding:2.4rem 2.2rem;box-shadow:var(--sh);margin-bottom:2rem">
+    <div class="nm" style="margin-bottom:1rem">
+      <span>01. Dezember 2025</span> &middot; RIF e.V. &middot;
+      <span style="color:var(--bl2)" data-de="Projektupdate" data-en="Project Update">Projektupdate</span>
+    </div>
+    <h2 style="font-family:'Lora',serif;font-size:1.55rem;font-weight:700;color:var(--tk);
+      margin-bottom:1.1rem;line-height:1.25"
+      data-de="Ein Jahr INNO-SCREW" data-en="One Year of INNO-SCREW">Ein Jahr INNO-SCREW</h2>
+    <div class="prose de-block">
+      <p>Nach einem Jahr Projektlaufzeit blickt das INNO-SCREW-Team auf bedeutende Fortschritte zurück.
+      Die experimentelle Infrastruktur für alle fünf Schraubstationen ist vollständig aufgebaut und in
+      Betrieb. Die ersten Szenarien des industriellen Schraubdatensatzes wurden auf Zenodo veröffentlicht
+      und stehen der Forschungsgemeinschaft öffentlich zur Verfügung.</p>
+      <p>Zu den wichtigsten Meilensteinen zählen die Veröffentlichung der PyScrew-Datenbibliothek auf
+      GitHub und PyPI, die Einreichung von zwei Konferenzbeiträgen sowie die erfolgreiche Präsentation
+      auf der SchraubTec Landshut. Die Datenbasis umfasst mittlerweile über 34.000 aufgezeichnete
+      Schraubvorgänge aus sechs Versuchsszenarien.</p>
+      <p>Im zweiten Projektjahr liegt der Fokus auf der Entwicklung und Evaluierung
+      machine-learning-basierter Erkennungsmodelle sowie dem Aufbau eines standardisierten
+      Benchmark-Protokolls für die Forschungsgemeinschaft.</p>
+    </div>
+    <div class="prose en-block" style="display:none">
+      <p>After one year of operation, the INNO-SCREW team looks back on significant progress. The
+      experimental infrastructure for all five screw stations is fully built and operational. The first
+      scenarios of the industrial screw driving dataset have been published on Zenodo and are publicly
+      available to the research community.</p>
+      <p>Key milestones include the release of the PyScrew data library on GitHub and PyPI, submission of
+      two conference papers, and a successful presentation at SchraubTec Landshut. The dataset now covers
+      over 34,000 recorded screw driving operations across six experimental scenarios.</p>
+      <p>In the second project year, the focus shifts to developing and evaluating machine-learning-based
+      detection models and establishing a standardised benchmark protocol for the research community.</p>
+    </div>
+    <div style="margin-top:1.5rem;display:flex;gap:.7rem;flex-wrap:wrap">
+      <a href="publications.html" class="btn btn-b btn-sm"
+        data-de="Zu den Publikationen" data-en="View Publications">Zu den Publikationen</a>
+      <a href="https://zenodo.org/records/16031381" target="_blank" rel="noopener"
+        class="btn btn-sm" style="background:var(--bg2);border:1px solid var(--bd);color:var(--mu)">
+        Zenodo Dataset &#8599;</a>
+    </div>
+  </div>
+
+  <div id="schraubtec-2025" style="background:var(--cd);border:1px solid var(--bd);
+    border-radius:10px;padding:2.4rem 2.2rem;box-shadow:var(--sh);margin-bottom:2rem">
+    <div class="nm" style="margin-bottom:1rem">
+      <span>16. Mai 2025</span> &middot; RIF e.V. &middot;
+      <span style="color:var(--bl2)" data-de="Veranstaltung" data-en="Event">Veranstaltung</span>
+    </div>
+    <h2 style="font-family:'Lora',serif;font-size:1.55rem;font-weight:700;color:var(--tk);
+      margin-bottom:1.1rem;line-height:1.25"
+      data-de="SchraubTec Landshut 2025" data-en="SchraubTec Landshut 2025">SchraubTec Landshut 2025</h2>
+    <div class="prose de-block">
+      <p>Das INNO-SCREW-Team war mit einem Beitrag auf der SchraubTec Landshut 2025 vertreten, der
+      führenden Fachveranstaltung für Schraubtechnik im deutschsprachigen Raum. Die Veranstaltung bot
+      eine ideale Plattform, um die Projektziele und bisherigen Ergebnisse einer breiten Industrieaudiëenz
+      vorzustellen.</p>
+      <p>Besonderes Interesse fand die Präsentation des offenen Schraubdatensatzes sowie der Ansatz,
+      machine-learning-basierte Qualitätssicherung direkt in industriellen Produktionsumgebungen
+      einzusetzen. Mehrere Gespräche mit Industriepartnern wurden angeknüpft, um die praxisnahe
+      Validierung der Methoden zu fördern.</p>
+    </div>
+    <div class="prose en-block" style="display:none">
+      <p>The INNO-SCREW team presented at SchraubTec Landshut 2025, the leading specialist event for
+      screw fastening technology in the German-speaking region. The event provided an ideal platform to
+      present project goals and results to a broad industrial audience.</p>
+      <p>Particular interest was shown in the open screw driving dataset and the approach of deploying
+      machine-learning-based quality assurance directly in industrial production environments. Several
+      conversations with industry partners were initiated to promote practical validation of the methods.</p>
+    </div>
+    <div style="margin-top:1.5rem">
+      <a href="demo.html" class="btn btn-b btn-sm"
+        data-de="Interaktive Demo ansehen" data-en="View Interactive Demo">Interaktive Demo ansehen</a>
+    </div>
+  </div>
+
+  <div id="projektstart" style="background:var(--cd);border:1px solid var(--bd);
+    border-radius:10px;padding:2.4rem 2.2rem;box-shadow:var(--sh);margin-bottom:2rem">
+    <div class="nm" style="margin-bottom:1rem">
+      <span>01. Januar 2025</span> &middot; RIF e.V. &middot;
+      <span style="color:var(--bl2)" data-de="Projektstart" data-en="Project Launch">Projektstart</span>
+    </div>
+    <h2 style="font-family:'Lora',serif;font-size:1.55rem;font-weight:700;color:var(--tk);
+      margin-bottom:1.1rem;line-height:1.25"
+      data-de="Projektstart INNO-SCREW" data-en="INNO-SCREW Project Launch">Projektstart INNO-SCREW</h2>
+    <div class="prose de-block">
+      <p>Am 1. Januar 2025 hat das INNO-KOM-Forschungsprojekt INNO-SCREW offiziell seine Arbeit
+      aufgenommen. Das Projekt läuft über 30 Monate bis zum 30. Juni 2027 und wird vom
+      Bundesministerium für Wirtschaft und Klimaschutz (BMWK) über das INNO-KOM-Programm finanziert.
+      Projektträger ist die EURONORM GmbH, Berlin.</p>
+      <p>Ziel ist der Aufbau eines Innovationszentrums für intelligentes Qualitätsmanagement in
+      industriellen Verschraubungsvorgängen. Das Projektteam unter der Leitung von Nikolai West
+      (IPS TU Dortmund / RIF Institut) verbindet akademische Grundlagenforschung mit
+      praxisorientierter Anwendungsentwicklung.</p>
+      <p>Die ersten Arbeitspakete umfassen die Anforderungsdefinition, die technische Ertüchtigung
+      der Schraubstationen sowie den Aufbau der Datenerfassungsinfrastruktur.</p>
+    </div>
+    <div class="prose en-block" style="display:none">
+      <p>On 1 January 2025, the INNO-KOM research project INNO-SCREW officially commenced. The project
+      runs for 30 months until 30 June 2027 and is funded by the Federal Ministry for Economic Affairs
+      and Climate Action (BMWK) under the INNO-KOM programme, with EURONORM GmbH, Berlin as project
+      sponsor.</p>
+      <p>The objective is to build an innovation centre for intelligent quality management in industrial
+      screw fastening processes. The project team, led by Nikolai West (IPS TU Dortmund / RIF Institut),
+      combines academic fundamental research with practice-oriented application development.</p>
+      <p>The initial work packages cover requirements definition, technical upgrading of the screw
+      stations, and establishment of the data acquisition infrastructure.</p>
+    </div>
+    <div style="margin-top:1.5rem">
+      <a href="about.html" class="btn btn-b btn-sm"
+        data-de="Mehr über das Projekt" data-en="More about the Project">Mehr über das Projekt</a>
+    </div>
+  </div>
+
+</div></div>
+
+<footer>
+<div class="fin">
+  <strong>INNO-SCREW</strong> &mdash; Innovation Centre for Intelligent Quality Management in Industrial Screw Fastening
+  <div style="margin-top:.5rem;font-size:.83rem;color:rgba(255,255,255,.28)">
+    RIF Institut für Forschung und Transfer e.V. &middot; Institut für Produktionssysteme, TU Dortmund
+  </div>
+  <div style="margin-top:.85rem;display:flex;gap:1.3rem;justify-content:center;flex-wrap:wrap">
+    <a href="contact.html" data-de="Impressum"  data-en="Legal Notice">Impressum</a>
+    <a href="contact.html" data-de="Datenschutz" data-en="Privacy">Datenschutz</a>
+    <a href="/cdn-cgi/l/email-protection#47292e2c282b262e69302234330733326a232835332a322923692322"><span class="__cf_email__" data-cfemail="9df3f4f6f2f1fcf4b3eaf8eee9dde9e8b0f9f2efe9f0e8f3f9b3f9f8">[email&#160;protected]</span></a>
+    <a href="https://ips.mb.tu-dortmund.de/en/research-consult/research-projects/" target="_blank" rel="noopener">IPS TU Dortmund</a>
+  </div>
+  <div class="fcpy">Copyright &copy; RIF e.V. &amp; IPS TU Dortmund 2025 &ndash; 2027 &middot; INNO-KOM / BMWK</div>
+</div>
+</footer>
+<script></script>
+</body>
+</html>

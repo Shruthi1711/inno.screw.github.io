@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>INNO-SCREW — Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1F529;</text></svg>"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --nv:#0c1d30;--nv2:#132540;--nv3:#1a304e;
+  --gd:#b87d0a;--gd2:#d4920e;--gd3:#eea518;
+  --gb:rgba(184,125,10,.09);--gbr:rgba(184,125,10,.22);
+  --bl:#154e9e;--bl2:#1865c8;--bl3:#4a8fec;
+  --bg:#f7f8fa;--bg2:#edf1f7;--bg3:#e2e8f2;
+  --cd:#fff;--bd:#cfd8e8;
+  --tk:#0c1d30;--tk2:#233c58;--mu:#4e6680;--fa:#7a90a8;
+  --sh:0 1px 4px rgba(12,29,48,.06),0 4px 18px rgba(12,29,48,.08);
+  --sh2:0 4px 24px rgba(12,29,48,.13),0 14px 44px rgba(12,29,48,.10);
+  --r:10px;
+}
+[data-theme=dark]{
+  --bg:#07111e;--bg2:#0b1927;--bg3:#0f2134;
+  --cd:#0b1927;--bd:rgba(255,255,255,.08);
+  --tk:#d5e5f5;--tk2:#88aac5;--mu:#506880;--fa:#344e62;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tk);line-height:1.76;transition:background .3s,color .3s}
+
+/* NAV */
+nav{background:var(--nv);position:sticky;top:0;z-index:999;
+    box-shadow:0 1px 0 rgba(255,255,255,.05),0 2px 20px rgba(0,0,0,.35)}
+.nw{max-width:1160px;margin:auto;display:flex;align-items:center;
+    justify-content:space-between;padding:0 2rem;height:64px}
+.logo{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+.logo-b{width:36px;height:36px;border-radius:8px;background:var(--gd3);
+        display:flex;align-items:center;justify-content:center;
+        font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;
+        color:#0c1d30;flex-shrink:0}
+.logo-n{font-family:'Lora',serif;font-weight:700;font-size:1.1rem;color:#fff;letter-spacing:.02em}
+.nl{display:flex;align-items:center;list-style:none}
+.nl a{color:rgba(255,255,255,.55);text-decoration:none;padding:.42rem .92rem;
+      border-radius:6px;font-size:.86rem;font-weight:600;transition:all .15s}
+.nl a:hover{color:#fff;background:rgba(255,255,255,.09)}
+.nl a.active{color:var(--gd3);background:var(--gb);border:1px solid var(--gbr)}
+.nc{display:flex;align-items:center;gap:.5rem}
+.blng,.bthm{font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,.07);
+            border:1px solid rgba(255,255,255,.1);border-radius:6px;
+            color:rgba(255,255,255,.65);cursor:pointer;font-size:.72rem;
+            padding:.3rem .65rem;letter-spacing:.05em;transition:all .15s}
+.blng:hover,.bthm:hover{background:rgba(255,255,255,.14);color:#fff}
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.45rem}
+.ham span{display:block;width:20px;height:1.5px;background:rgba(255,255,255,.7);border-radius:2px;transition:.22s}
+
+/* HERO */
+.hero{background:var(--nv);color:#fff;padding:7.5rem 2rem 6rem;
+      position:relative;overflow:hidden;text-align:center}
+.hbg{position:absolute;inset:0;
+     background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+                      linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+     background-size:54px 54px;
+     mask-image:radial-gradient(ellipse 90% 100% at 50% 0,#000 15%,transparent 80%);
+     -webkit-mask-image:radial-gradient(ellipse 90% 100% at 50% 0,#000 15%,transparent 80%)}
+.hgl{position:absolute;inset:0;
+     background:radial-gradient(ellipse 58% 50% at 50% 28%,rgba(24,101,200,.15),transparent 68%);
+     pointer-events:none}
+.hi{position:relative;z-index:1;max-width:860px;margin:auto}
+.hk{display:inline-flex;align-items:center;gap:9px;
+    font-family:'JetBrains Mono',monospace;font-size:.66rem;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--gd3);
+    background:var(--gb);border:1px solid var(--gbr);border-radius:24px;
+    padding:.33rem 1.1rem;margin-bottom:2rem}
+.hk::before{content:'';width:6px;height:6px;background:var(--gd3);border-radius:50%;
+            animation:blink 2.5s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.18}}
+.hero h1{font-family:'Lora',serif;font-size:clamp(2.1rem,5.2vw,3.6rem);
+         font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:.65rem}
+.hero h1 em{font-style:italic;color:var(--gd3)}
+.hero h2{font-family:'Lora',serif;font-size:clamp(.95rem,2vw,1.18rem);
+         font-weight:500;font-style:italic;color:rgba(255,255,255,.55);
+         margin-bottom:1.6rem;line-height:1.5}
+.hlead{color:rgba(255,255,255,.62);font-size:1.04rem;max-width:720px;
+       margin:0 auto 2.8rem;font-weight:300;line-height:1.95}
+.hbtns{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap}
+.hst{display:flex;justify-content:center;gap:4rem;margin-top:4.5rem;
+     padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.stn{font-family:'Lora',serif;font-size:2.2rem;font-weight:700;color:#fff;line-height:1}
+.stn span{color:var(--gd3)}
+.stl{font-family:'JetBrains Mono',monospace;font-size:.63rem;
+     color:rgba(255,255,255,.32);letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:.72rem 1.85rem;
+     border-radius:8px;font-weight:700;font-size:.88rem;text-decoration:none;
+     transition:all .18s;cursor:pointer;border:none;font-family:'Inter',sans-serif}
+.btn:hover{transform:translateY(-2px)}
+.btn-g{background:var(--gd3);color:#0c1d30}
+.btn-g:hover{background:#ffbe2a;box-shadow:0 6px 24px rgba(184,125,10,.35)}
+.btn-w{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn-w:hover{background:rgba(255,255,255,.17)}
+.btn-b{background:var(--bl);color:#fff}
+.btn-b:hover{background:var(--bl2);box-shadow:var(--sh2)}
+.btn-sm{padding:.44rem 1.1rem;font-size:.81rem}
+
+/* STRIP */
+.strip{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.sg{max-width:1160px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);
+    border-left:1px solid var(--bd)}
+.si{background:var(--bg2);padding:2.1rem 1.75rem;border-right:1px solid var(--bd);transition:background .18s}
+.si:hover{background:var(--cd)}
+.sico{font-size:1.5rem;margin-bottom:.88rem;display:block}
+.stag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.62rem;
+      color:var(--gd2);background:var(--gb);border:1px solid var(--gbr);border-radius:4px;
+      padding:2px 8px;margin-bottom:.72rem;letter-spacing:.05em}
+.si h3{font-family:'Lora',serif;font-weight:600;font-size:.96rem;color:var(--tk);margin-bottom:.38rem}
+.si p{font-size:.855rem;color:var(--mu);line-height:1.65}
+
+/* SECTIONS */
+.sec{padding:5.5rem 2rem}.sec-a{background:var(--bg2)}
+.wrap{max-width:1100px;margin:auto}.wrsm{max-width:820px;margin:auto}
+.sh{text-align:center;margin-bottom:3.5rem}
+.skk{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.63rem;
+     color:var(--gd2);letter-spacing:.15em;text-transform:uppercase;
+     background:var(--gb);border:1px solid var(--gbr);border-radius:4px;
+     padding:.27rem .82rem;margin-bottom:.85rem}
+.sh h2{font-family:'Lora',serif;font-size:clamp(1.75rem,3.8vw,2.5rem);
+       font-weight:700;color:var(--tk);letter-spacing:-.018em;line-height:1.18}
+.sh h2 em{font-style:italic;color:var(--bl2)}
+.sr{width:40px;height:2.5px;background:linear-gradient(90deg,var(--gd3),var(--bl2));
+    border-radius:2px;margin:.85rem auto 1rem}
+.sh p{color:var(--mu);max-width:640px;margin:.5rem auto 0;font-size:.97rem}
+
+/* PROSE */
+.prose p{color:var(--mu);margin-bottom:1.05rem;font-size:.97rem;line-height:1.9}
+.prose strong{color:var(--tk);font-weight:700}
+.cq{padding:1.15rem 1.5rem;background:var(--gb);border-left:3.5px solid var(--gd3);
+    border-radius:0 8px 8px 0;margin:1.5rem 0}
+.cq p{margin:0!important;font-size:.93rem!important;color:var(--tk2)!important;font-style:italic}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);
+      padding:1.9rem 1.75rem;box-shadow:var(--sh);transition:all .2s;
+      position:relative;overflow:hidden}
+.card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+             background:linear-gradient(90deg,var(--gd3),var(--bl2));opacity:0;transition:opacity .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.card:hover::after{opacity:1}
+.cico{width:46px;height:46px;border-radius:10px;
+      background:linear-gradient(135deg,var(--bl),var(--bl2));
+      display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.1rem}
+.card h3{font-family:'Lora',serif;font-weight:600;font-size:.98rem;color:var(--tk);margin-bottom:.42rem}
+.card p{font-size:.875rem;color:var(--mu);line-height:1.68}
+
+/* GOAL LIST */
+.glist{display:flex;flex-direction:column;gap:1rem}
+.gi{display:flex;gap:1.2rem;align-items:flex-start;background:var(--cd);
+    border:1px solid var(--bd);border-radius:var(--r);padding:1.5rem;
+    box-shadow:var(--sh);transition:all .2s}
+.gi:hover{border-color:var(--gbr);box-shadow:var(--sh2)}
+.gn{font-family:'JetBrains Mono',monospace;font-size:.67rem;font-weight:500;
+    color:var(--gd2);background:var(--gb);border:1px solid var(--gbr);border-radius:5px;
+    padding:.32rem .7rem;white-space:nowrap;flex-shrink:0;margin-top:3px}
+.gi h4{font-family:'Lora',serif;font-weight:600;font-size:.96rem;color:var(--tk);margin-bottom:.3rem}
+.gi p{font-size:.875rem;color:var(--mu);line-height:1.72}
+
+/* TIMELINE */
+.tl{position:relative;max-width:720px;margin:2.5rem auto 0}
+.tl::before{content:'';position:absolute;left:21px;top:0;bottom:0;width:2px;
+            background:linear-gradient(to bottom,var(--gd3),var(--bl2),transparent)}
+.ti{display:flex;gap:1.9rem;align-items:flex-start;padding:1.3rem 0}
+.td{width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    background:var(--cd);border:1.5px solid var(--bd);border-radius:50%;
+    font-family:'JetBrains Mono',monospace;font-size:.63rem;font-weight:500;color:var(--gd2);
+    z-index:1;position:relative;box-shadow:var(--sh);transition:all .2s}
+.ti:hover .td{border-color:var(--gbr);background:var(--gb)}
+.tb h4{font-family:'Lora',serif;font-weight:600;font-size:.94rem;color:var(--tk);margin-bottom:.3rem}
+.tb p{font-size:.875rem;color:var(--mu);line-height:1.68}
+
+/* NEWS */
+.ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem}
+.ncard{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);padding:1.75rem;
+       text-decoration:none;color:inherit;display:flex;flex-direction:column;
+       box-shadow:var(--sh);transition:all .2s;position:relative;overflow:hidden}
+.ncard::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+              background:linear-gradient(90deg,var(--gd3),var(--bl2));opacity:0;transition:opacity .2s}
+.ncard:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.ncard:hover::after{opacity:1}
+.nm{font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--fa);margin-bottom:.72rem}
+.nm span{color:var(--gd2)}
+.ncard h3{font-family:'Lora',serif;font-weight:600;font-size:.97rem;
+          line-height:1.4;flex:1;margin-bottom:.55rem;color:var(--tk)}
+.ncard p{font-size:.855rem;color:var(--mu);line-height:1.65;flex:1}
+.nmore{font-size:.79rem;color:var(--gd2);margin-top:.95rem;font-weight:700}
+
+/* TEAM */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1.3rem}
+.tcard{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);
+       overflow:hidden;box-shadow:var(--sh);transition:all .2s}
+.tcard:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.tav{height:148px;background:linear-gradient(135deg,var(--nv),var(--bl2));
+     display:flex;align-items:center;justify-content:center;font-size:2.6rem}
+.ti2{padding:1.1rem 1rem 1.3rem}
+.ti2 h3{font-family:'Lora',serif;font-weight:600;font-size:.94rem;color:var(--tk);margin-bottom:.18rem}
+.trole{font-size:.76rem;color:var(--bl2);font-weight:700;margin-bottom:.45rem}
+.ti2 p{font-size:.82rem;color:var(--mu);line-height:1.62}
+.tlinks{display:flex;gap:.3rem;margin-top:.78rem;flex-wrap:wrap}
+.tlinks a{background:var(--bg2);color:var(--mu);padding:.2rem .52rem;border-radius:4px;
+          font-size:.74rem;text-decoration:none;border:1px solid var(--bd);transition:all .15s}
+.tlinks a:hover{background:var(--gd3);color:#0c1d30;border-color:var(--gd3)}
+
+/* PUBLICATIONS */
+.plist{display:flex;flex-direction:column;gap:1.15rem}
+.pi{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);padding:1.55rem;
+    box-shadow:var(--sh);display:grid;grid-template-columns:auto 1fr auto;
+    gap:1.2rem;align-items:start;transition:all .2s}
+.pi:hover{border-color:var(--bl3);box-shadow:var(--sh2)}
+.py{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:500;
+    color:var(--gd2);background:var(--gb);border:1px solid var(--gbr);border-radius:5px;
+    padding:.3rem .68rem;white-space:nowrap}
+.pm h4{font-family:'Lora',serif;font-weight:600;font-size:.97rem;color:var(--tk);
+       margin-bottom:.3rem;line-height:1.44}
+.pau{font-size:.84rem;color:var(--mu);margin-bottom:.25rem}
+.pve{font-size:.81rem;color:var(--bl2);font-style:italic}
+.ptags{margin-top:.5rem}
+.pact{display:flex;flex-direction:column;gap:.38rem;min-width:76px}
+.pbtn{font-family:'JetBrains Mono',monospace;font-size:.71rem;padding:.28rem .72rem;
+      border-radius:5px;text-decoration:none;white-space:nowrap;border:1px solid var(--bd);
+      color:var(--mu);transition:all .15s;cursor:pointer;background:transparent;
+      display:block;text-align:center}
+.pbtn:hover{background:var(--gd3);color:#0c1d30;border-color:var(--gd3)}
+@media(max-width:600px){.pi{grid-template-columns:1fr}.pact{flex-direction:row;flex-wrap:wrap}}
+
+/* DEMO */
+.dpanel{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);
+        padding:1.75rem;box-shadow:var(--sh2)}
+.dtb{display:flex;gap:.65rem;margin-bottom:1.1rem;align-items:center;flex-wrap:wrap}
+.dtb label{font-size:.83rem;color:var(--mu);font-weight:700;white-space:nowrap}
+.dtb select{font-family:'Inter',sans-serif;font-size:.84rem;padding:.44rem .88rem;
+            border-radius:7px;border:1px solid var(--bd);background:var(--bg2);
+            color:var(--tk);cursor:pointer;flex:1;min-width:200px}
+.dtb button{font-family:'Inter',sans-serif;font-size:.84rem;font-weight:700;
+            padding:.44rem 1.25rem;border-radius:7px;border:none;cursor:pointer;
+            transition:all .15s;white-space:nowrap}
+.brun{background:var(--bl);color:#fff}.brun:hover{background:var(--bl2)}
+.brst{background:var(--bg2);border:1.5px solid var(--bd)!important;color:var(--mu)}
+.brst:hover{background:var(--bg3)}
+.dres{margin-top:1.1rem;padding:.82rem 1.2rem;border-radius:8px;
+      font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:500;
+      border:1px solid;display:none}
+.dok{background:rgba(21,128,61,.07);border-color:rgba(21,128,61,.28);color:#166534}
+.derr{background:rgba(185,28,28,.07);border-color:rgba(185,28,28,.28);color:#991b1b}
+[data-theme=dark] .dok{color:#4ade80}[data-theme=dark] .derr{color:#fca5a5}
+.dkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.1rem}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:.9rem;text-align:center}
+[data-theme=dark] .kpi{background:var(--bg3)}
+.kval{font-family:'Lora',serif;font-size:1.6rem;font-weight:700;color:var(--tk);line-height:1}
+.klbl{font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--mu);margin-top:5px}
+
+/* CONTACT */
+.cgrid{display:grid;grid-template-columns:1fr 1.45fr;gap:1.8rem}
+.cbox{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);
+      padding:1.8rem;box-shadow:var(--sh)}
+.cbox h3{font-family:'Lora',serif;font-weight:600;font-size:1rem;
+         color:var(--bl2);margin-bottom:1.1rem;padding-bottom:.6rem;
+         border-bottom:1px solid var(--bd)}
+.crow{display:flex;gap:.8rem;align-items:flex-start;margin-bottom:.85rem;
+      font-size:.88rem;color:var(--mu)}
+.crow .ci{font-size:1rem;flex-shrink:0;margin-top:1px}
+.crow a{color:var(--bl2);text-decoration:none;word-break:break-all}
+.crow a:hover{text-decoration:underline}
+.frow{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem}
+.frow label{font-size:.8rem;font-weight:700;color:var(--mu)}
+.frow input,.frow textarea,.frow select{
+  padding:.53rem .9rem;border-radius:7px;border:1.5px solid var(--bd);
+  background:var(--bg);color:var(--tk);font-size:.88rem;
+  font-family:'Inter',sans-serif;transition:border .15s;width:100%}
+.frow input:focus,.frow textarea:focus,.frow select:focus{outline:none;border-color:var(--bl2)}
+.frow textarea{resize:vertical;min-height:115px}
+.fsub{background:var(--gd3);color:#0c1d30;border:none;border-radius:8px;
+      padding:.76rem 2rem;font-weight:800;font-size:.93rem;cursor:pointer;
+      width:100%;font-family:'Inter',sans-serif;transition:all .2s;letter-spacing:.01em}
+.fsub:hover{background:#ffbe2a;transform:translateY(-1px);box-shadow:0 6px 20px rgba(184,125,10,.3)}
+.legal h3{font-family:'Lora',serif;font-weight:600;font-size:.95rem;color:var(--bl2);margin:1.8rem 0 .5rem}
+.legal p{font-size:.88rem;color:var(--mu);margin-bottom:.5rem;line-height:1.84}
+
+/* PAGE HDR */
+.phdr{background:var(--nv);color:#fff;padding:4.5rem 2rem 3.5rem;
+      text-align:center;position:relative;overflow:hidden}
+.phdr::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:54px 54px;
+  mask-image:radial-gradient(ellipse at center,#000 5%,transparent 68%);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 5%,transparent 68%)}
+.phdr h1{font-family:'Lora',serif;font-size:clamp(2rem,4.5vw,2.9rem);
+         font-weight:700;letter-spacing:-.018em;position:relative;z-index:1}
+.phdr p{opacity:.55;margin-top:.6rem;font-size:.96rem;position:relative;z-index:1}
+
+/* FUNDING */
+.fndbox{background:var(--cd);border:1px solid var(--bd);border-radius:var(--r);
+        padding:2.6rem 2.2rem;text-align:center;max-width:700px;margin:2rem auto 0;box-shadow:var(--sh)}
+.fndico{width:66px;height:66px;margin:0 auto 1.3rem;
+        background:linear-gradient(135deg,var(--nv),var(--bl));
+        border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.9rem}
+.fndbox p{color:var(--mu);font-size:.93rem;line-height:1.88;margin-bottom:.55rem}
+.fndbox strong{color:var(--tk);font-weight:700}
+
+/* FOOTER */
+footer{background:#060d18;border-top:1px solid rgba(255,255,255,.05);padding:2.6rem 2rem;text-align:center}
+.fin{max-width:900px;margin:auto}
+.fin strong{font-family:'Lora',serif;font-size:.98rem;color:rgba(255,255,255,.75)}
+.fin a{color:#3a5a78;text-decoration:none;transition:color .15s}
+.fin a:hover{color:var(--gd3)}
+.fcpy{margin-top:1.1rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:rgba(255,255,255,.2)}
+
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.67rem;
+     padding:.17rem .54rem;border-radius:4px;background:var(--bg2);border:1px solid var(--bd);
+     color:var(--mu);margin:.15rem .12rem}
+
+/* RESPONSIVE */
+@media(max-width:900px){.sg{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  .ham{display:flex}
+  .nl{display:none;position:absolute;top:64px;left:0;right:0;background:var(--nv);
+      flex-direction:column;padding:.9rem;gap:.22rem;
+      border-top:1px solid rgba(255,255,255,.07);box-shadow:0 12px 28px rgba(0,0,0,.5)}
+  .nl.open{display:flex}
+  .nl a{padding:.62rem .95rem;display:block}
+  .hero{padding:5rem 1.5rem 4rem}
+  .hst{gap:2rem}
+  .sec{padding:4rem 1.5rem}
+  .sg{grid-template-columns:1fr 1fr}
+  .cgrid{grid-template-columns:1fr}
+  .dkpis{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){.sg{grid-template-columns:1fr}.hst{gap:1.5rem}.dkpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+<div class="nw">
+  <a href="index.html" class="logo">
+    <div class="logo-b">IS</div>
+    <span class="logo-n">INNO-SCREW</span>
+  </a>
+  <ul class="nl" id="nl">
+    <li><a href="index.html"    data-de="Startseite"    data-en="Home">Startseite</a></li>
+    <li><a href="about.html"    data-de="Über uns"  data-en="About">Über uns</a></li>
+    <li><a href="demo.html"     data-de="Demo"           data-en="Demo">Demo</a></li>
+    <li><a href="publications.html" data-de="Publikationen" data-en="Publications">Publikationen</a></li>
+    <li><a href="news.html"     data-de="Aktuelles"      data-en="News">Aktuelles</a></li>
+    <li><a href="contact.html"  data-de="Kontakt"        data-en="Contact">Kontakt</a></li>
+  </ul>
+  <div class="nc">
+    <button class="blng" id="blng" title="Switch language">EN</button>
+    <button class="bthm" id="bthm" title="Toggle dark mode">&#127769;</button>
+    <button class="ham"  id="ham"  aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</div>
+</nav>
+<div class="phdr">
+  <h1 data-de="Interaktive Demo" data-en="Interactive Demo">Interaktive Demo</h1>
+  <p data-de="Drehmomentkurvenanalyse mit Echtzeit-Anomalieerkennung"
+     data-en="Torque-angle curve analysis with real-time anomaly detection">
+    Drehmomentkurvenanalyse mit Echtzeit-Anomalieerkennung</p>
+</div>
+
+<div class="sec"><div class="wrap">
+  <div class="sh">
+    <div class="skk" data-de="Simulation" data-en="Simulation">Simulation</div>
+    <h2 data-de="Schraubprozess Analyse" data-en="Screw Process Analysis">Schraubprozess Analyse</h2>
+    <div class="sr"></div>
+    <p class="de-block">Schraubtyp wählen, Simulation starten — das ML-Modell erkennt Anomalien in Echtzeit.</p>
+    <p class="en-block" style="display:none">Select a screw type and start the simulation — the ML model detects anomalies in real time.</p>
+  </div>
+
+  <div class="dpanel">
+    <div class="dtb">
+      <label data-de="Station:" data-en="Station:">Station:</label>
+      <select id="st">
+        <option value="normal"     data-de="Station 1 — Normal (IO-Prozess)"     data-en="Station 1 — Normal (OK process)">Station 1 — Normal (IO-Prozess)</option>
+        <option value="overtorque" data-de="Station 2 — Überdrehmoment (NIO)" data-en="Station 2 — Overtorque (NOK)">Station 2 — Überdrehmoment (NIO)</option>
+        <option value="stripped"   data-de="Station 3 — Durchdreher (NIO)"        data-en="Station 3 — Stripped thread (NOK)">Station 3 — Durchdreher (NIO)</option>
+        <option value="missing"    data-de="Station 4 — Fehlender Widerstand (NIO)" data-en="Station 4 — Missing resistance (NOK)">Station 4 — Fehlender Widerstand (NIO)</option>
+        <option value="random"     data-de="Station 5 — Zufälliger Prozess"   data-en="Station 5 — Random process">Station 5 — Zufälliger Prozess</option>
+      </select>
+      <button class="brun" id="brun" onclick="runSim()">&#9654; <span data-de="Simulation starten" data-en="Start simulation">Simulation starten</span></button>
+      <button class="brst" onclick="resetSim()">&#8635; Reset</button>
+    </div>
+    <canvas id="tc" height="260"></canvas>
+    <div id="res" class="dres"></div>
+    <div class="dkpis">
+      <div class="kpi">
+        <div class="kval" id="k1">&mdash;</div>
+        <div class="klbl" data-de="Max. Drehmoment (Nm)" data-en="Max. Torque (Nm)">Max. Drehmoment (Nm)</div>
+      </div>
+      <div class="kpi">
+        <div class="kval" id="k2">&mdash;</div>
+        <div class="klbl" data-de="Endwinkel (°)" data-en="Final angle (°)">Endwinkel (°)</div>
+      </div>
+      <div class="kpi">
+        <div class="kval" id="k3">&mdash;</div>
+        <div class="klbl" data-de="ML-Konfidenz" data-en="ML Confidence">ML-Konfidenz</div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<div class="sec sec-a"><div class="wrap">
+  <div class="sh">
+    <div class="skk" data-de="Fehlertypen" data-en="Fault Types">Fehlertypen</div>
+    <h2 data-de="Erkennbare Anomalien" data-en="Detectable Anomalies">Erkennbare Anomalien</h2>
+    <div class="sr"></div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="cico">&#128200;</div>
+      <h3 data-de="Überdrehmoment" data-en="Overtorque">Überdrehmoment</h3>
+      <p class="de-block">Drehmomentwert übersteigt den zulässigen Grenzwert. Typisch bei falschen Schrauben oder falsch eingestellten Werkzeugen.</p>
+      <p class="en-block" style="display:none">Torque value exceeds the permissible limit. Typical of wrong screws or incorrectly set tools.</p>
+    </div>
+    <div class="card">
+      <div class="cico">&#128260;</div>
+      <h3 data-de="Durchdreher" data-en="Stripped Thread">Durchdreher</h3>
+      <p class="de-block">Plötzlicher Drehmomentverlust nach initialem Anstieg — Hinweis auf beschädigtes Gewinde oder falsch eingesetzten Schrauber.</p>
+      <p class="en-block" style="display:none">Sudden torque loss after initial rise — indicates a damaged thread or incorrectly applied screwdriver.</p>
+    </div>
+    <div class="card">
+      <div class="cico">&#9889;</div>
+      <h3 data-de="Fehlender Widerstand" data-en="Missing Resistance">Fehlender Widerstand</h3>
+      <p class="de-block">Kein erwarteter Drehmomentverlauf — Schraube dreht ohne Widerstand, Verbindung fehlt oder Bauteil nicht vorhanden.</p>
+      <p class="en-block" style="display:none">No expected torque profile — screw rotates without resistance, connection is absent or component missing.</p>
+    </div>
+  </div>
+</div></div>
+
+<script>
+var ch = null;
+
+function isDark(){ return document.documentElement.getAttribute('data-theme')==='dark'; }
+
+function mkChart(color){
+  var ctx = document.getElementById('tc').getContext('2d');
+  if(ch){ ch.destroy(); ch = null; }
+  var n=130, angles=[];
+  for(var i=0;i<n;i++) angles.push(Math.round(i*2.77));
+  var dk = isDark();
+  var gc = dk ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.05)';
+  var tc = dk ? '#506880' : '#7a90a8';
+  var lc = dk ? '#d5e5f5' : '#0c1d30';
+  ch = new Chart(ctx, {
+    type:'line',
+    data:{
+      labels: angles,
+      datasets:[{
+        label: document.documentElement.lang==='en' ? 'Torque (Nm)' : 'Drehmoment (Nm)',
+        data: [],
+        borderColor: color||'#1865c8',
+        backgroundColor: (color||'#1865c8')+'1c',
+        borderWidth: 2.5,
+        pointRadius: 0,
+        tension: .36,
+        fill: true
+      }]
+    },
+    options:{
+      responsive:true, animation:{duration:0},
+      scales:{
+        x:{
+          title:{display:true, text: document.documentElement.lang==='en' ? 'Angle (°)' : 'Winkel (°)',
+                 color:tc, font:{family:"'JetBrains Mono',monospace",size:11}},
+          ticks:{color:tc, maxTicksLimit:10, font:{family:"'JetBrains Mono',monospace",size:10}},
+          grid:{color:gc}
+        },
+        y:{
+          title:{display:true, text: document.documentElement.lang==='en' ? 'Torque (Nm)' : 'Drehmoment (Nm)',
+                 color:tc, font:{family:"'JetBrains Mono',monospace",size:11}},
+          ticks:{color:tc, font:{family:"'JetBrains Mono',monospace",size:10}},
+          grid:{color:gc}, suggestedMin:0, suggestedMax:55
+        }
+      },
+      plugins:{
+        legend:{labels:{color:lc, font:{family:"'JetBrains Mono',monospace",size:11}}},
+        tooltip:{bodyFont:{family:"'JetBrains Mono',monospace"}, titleFont:{family:"'JetBrains Mono',monospace"}}
+      }
+    }
+  });
+  return ch;
+}
+
+function genCurve(type){
+  var n=130, t=[], i, x, v;
+  if(type==='normal'){
+    for(i=0;i<n;i++){x=i/n; t.push(+(x<.25?x*9 : x<.65?2.25+Math.pow((x-.25)/.4,1.6)*24 : 26.25+Math.pow((x-.65)/.35,2)*18+Math.random()*.9).toFixed(2));}
+  } else if(type==='overtorque'){
+    for(i=0;i<n;i++){x=i/n; t.push(+(x<.2?x*12 : x<.55?2.4+Math.pow((x-.2)/.35,1.5)*36 : 38.4+Math.pow((x-.55)/.45,1.8)*44+Math.random()*1.5).toFixed(2));}
+  } else if(type==='stripped'){
+    for(i=0;i<n;i++){x=i/n; if(x<.35) v=x*14; else if(x<.43) v=4.9+Math.random()*2.5; else v=1.5+Math.random()*3; t.push(+(v+Math.random()*.4).toFixed(2));}
+  } else if(type==='missing'){
+    for(i=0;i<n;i++){x=i/n; t.push(+(x<.88?x*3.5 : 3.08+40*(x-.88)/.12+Math.random()).toFixed(2));}
+  } else {
+    var ts=['normal','overtorque','stripped','missing'];
+    return genCurve(ts[Math.floor(Math.random()*4)]);
+  }
+  return t;
+}
+
+function classify(type, t){
+  var de = document.documentElement.lang !== 'en';
+  if(type==='normal')     return {label: de ? 'IO — Ordnungsgemäßer Schraubprozess' : 'OK — Normal screw fastening process',    ok:true,  conf:(91+Math.random()*7).toFixed(1)};
+  if(type==='overtorque') return {label: de ? 'NIO — Überdrehmoment erkannt'            : 'NOK — Overtorque detected',                ok:false, conf:(87+Math.random()*9).toFixed(1)};
+  if(type==='stripped')   return {label: de ? 'NIO — Durchdreher erkannt'                   : 'NOK — Stripped thread detected',            ok:false, conf:(85+Math.random()*10).toFixed(1)};
+  if(type==='missing')    return {label: de ? 'NIO — Fehlender Widerstand'                  : 'NOK — Missing resistance detected',          ok:false, conf:(86+Math.random()*10).toFixed(1)};
+  var mx = Math.max.apply(null,t);
+  return mx>38 ? {label: de?'NIO — Anomalie erkannt':'NOK — Anomaly detected',    ok:false,conf:(84+Math.random()*12).toFixed(1)}
+               : {label: de?'IO — Ordnungsgemäß':'OK — Normal process',  ok:true, conf:(89+Math.random()*9).toFixed(1)};
+}
+
+function resetSim(){
+  mkChart('#1865c8');
+  document.getElementById('res').style.display='none';
+  ['k1','k2','k3'].forEach(function(id){ document.getElementById(id).textContent='—'; });
+  document.getElementById('k3').style.color='';
+}
+
+function runSim(){
+  var type = document.getElementById('st').value;
+  var torques = genCurve(type);
+  var res = classify(type, torques);
+  var color = res.ok ? '#166534' : '#991b1b';
+  var c = mkChart(color);
+  var n=130, angles=[];
+  for(var i=0;i<n;i++) angles.push(Math.round(i*2.77));
+  c.data.labels = angles;
+  c.options.scales.y.suggestedMax = Math.max.apply(null,torques)*1.18;
+  c.update('none');
+  var idx=0;
+  function step(){
+    if(idx < torques.length){
+      c.data.datasets[0].data.push(torques[idx]);
+      c.update('none');
+      idx += 4;
+      setTimeout(step, 16);
+    } else {
+      var rv = document.getElementById('res');
+      rv.className = 'dres ' + (res.ok ? 'dok' : 'derr');
+      rv.innerHTML = (res.ok ? '✓ ' : '✗ ') + '<strong>' + res.label + '</strong>'
+                   + '&nbsp;&nbsp;|&nbsp;&nbsp;'
+                   + (document.documentElement.lang==='en' ? 'Confidence: ' : 'Konfidenz: ')
+                   + res.conf + '%';
+      rv.style.display='block';
+      document.getElementById('k1').textContent = Math.max.apply(null,torques).toFixed(1)+' Nm';
+      document.getElementById('k2').textContent = angles[angles.length-1]+'°';
+      document.getElementById('k3').textContent = res.conf+'%';
+      document.getElementById('k3').style.color = res.ok ? '#166534' : '#991b1b';
+    }
+  }
+  step();
+}
+
+document.addEventListener('DOMContentLoaded', function(){ resetSim(); });
+</script>
+
+<footer>
+<div class="fin">
+  <strong>INNO-SCREW</strong> &mdash; RIF Institut für Forschung und Transfer e.V., Dortmund
+  <div style="margin-top:.7rem;display:flex;gap:1.3rem;justify-content:center;flex-wrap:wrap">
+    <a href="contact.html" data-de="Impressum"  data-en="Legal Notice">Impressum</a>
+    <a href="contact.html" data-de="Datenschutz" data-en="Privacy">Datenschutz</a>
+    <a href="/cdn-cgi/l/email-protection#90fef9fbfffcf1f9bee7f5e3e4d0e4e5bdf4ffe2e4fde5fef4bef4f5"><span class="__cf_email__" data-cfemail="88e6e1e3e7e4e9e1a6ffedfbfcc8fcfda5ece7fafce5fde6eca6eced">[email&#160;protected]</span></a>
+  </div>
+  <div class="fcpy">Copyright &copy; RIF e.V. 2025</div>
+</div>
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+var LANG  = localStorage.getItem('lang')  || 'de';
+var THEME = localStorage.getItem('theme') || 'light';
+
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  var b = document.getElementById('bthm');
+  if(b) b.textContent = t==='dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', t);
+}
+function applyLang(l){
+  LANG = l;
+  /* swap data-de / data-en text nodes */
+  document.querySelectorAll('[data-de]').forEach(function(el){
+    el.textContent = l==='de' ? el.getAttribute('data-de') : el.getAttribute('data-en');
+  });
+  /* show / hide language blocks */
+  document.querySelectorAll('.de-block').forEach(function(el){ el.style.display = l==='de' ? '' : 'none'; });
+  document.querySelectorAll('.en-block').forEach(function(el){ el.style.display = l==='en' ? '' : 'none'; });
+  var b = document.getElementById('blng');
+  if(b) b.textContent = l==='de' ? 'EN' : 'DE';
+  document.documentElement.lang = l;
+  localStorage.setItem('lang', l);
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  applyTheme(THEME);
+  applyLang(LANG);
+
+  document.getElementById('bthm').addEventListener('click', function(){
+    THEME = THEME==='dark' ? 'light' : 'dark'; applyTheme(THEME);
+  });
+  document.getElementById('blng').addEventListener('click', function(){
+    applyLang(LANG==='de' ? 'en' : 'de');
+  });
+
+  var ham = document.getElementById('ham'), nl = document.getElementById('nl');
+  if(ham && nl) ham.addEventListener('click', function(){ nl.classList.toggle('
